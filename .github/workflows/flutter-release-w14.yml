@@ -1,0 +1,66 @@
+name: Flutter Release Candidate (Week 14)
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ['v*']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-candidate-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 14-week-14-deployment-monitoring
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify code formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis (strict)
+        run: flutter analyze --fatal-infos
+
+      - name: Run automated tests with coverage
+        run: flutter test --coverage
+
+      - name: Build Release App Bundle (AAB)
+        run: flutter build appbundle --release --android-skip-build-dependency-validation
+
+      - name: Build Release APK (Internal Testing)
+        run: flutter build apk --release --android-skip-build-dependency-validation
+
+      - name: Upload Release Candidate Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-v1.4.0-b14
+          path: |
+            14-week-14-deployment-monitoring/build/app/outputs/bundle/release/app-release.aab
+            14-week-14-deployment-monitoring/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7

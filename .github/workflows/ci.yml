@@ -74,5 +74,14 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
 
+      - name: Verify Week 14 Deployment & Monitoring (14-week-14-deployment-monitoring)
+        working-directory: ./14-week-14-deployment-monitoring
+        run: |
+          flutter pub get
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze --fatal-infos
+          flutter test
+
+
 
 
