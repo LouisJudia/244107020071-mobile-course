@@ -25,6 +25,7 @@
 | **12** | Testing & Quality Assurance (Unit, Widget, Integration Tests, Fake Repos, Code Coverage) | [`12-week-12-testing-quality-assurance`](12-week-12-testing-quality-assurance/) | ✅ Selesai |
 | **13** | CI/CD & Automation (GitHub Actions, APK & AAB Builds, SemVer & Artifacts) | [`13-week-13-ci-cd-automation`](13-week-13-ci-cd-automation/) | ✅ Selesai |
 | **14** | Deployment & Monitoring (Release Candidate AAB, Telemetry, Crashlytics & Analytics Adapters, PII Redaction) | [`14-week-14-deployment-monitoring`](14-week-14-deployment-monitoring/) | ✅ Selesai |
+| **15** | Secure Mobile Development (OWASP Mobile Top 10, Threat Model, Header API Key, TLS/Pinning, Obfuscation, Risk Register) | [`15-week-15-secure-mobile-development`](15-week-15-secure-mobile-development/) | ✅ Selesai |
 
 ---
 

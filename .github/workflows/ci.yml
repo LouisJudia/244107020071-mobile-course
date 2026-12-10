@@ -82,6 +82,15 @@ jobs:
           flutter analyze --fatal-infos
           flutter test
 
+      - name: Verify Week 15 Secure Mobile Development (15-week-15-secure-mobile-development)
+        working-directory: ./15-week-15-secure-mobile-development
+        run: |
+          flutter pub get
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze --fatal-infos
+          flutter test
+
+
 
 
 

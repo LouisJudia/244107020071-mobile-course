@@ -1,0 +1,69 @@
+name: Flutter Hardened Release (Week 15)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-verify-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Supply-chain dependency check
+        run: flutter pub deps --style=compact
+
+      - name: Verify code formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis (strict)
+        run: flutter analyze --fatal-infos
+
+      - name: Run automated security & regression tests
+        run: flutter test --coverage
+
+      - name: Build Obfuscated Release APK & Split Debug Symbols
+        run: |
+          flutter build apk --release \
+            --obfuscate \
+            --split-debug-info=build/app/outputs/symbols \
+            --android-skip-build-dependency-validation
+
+      - name: Upload Hardened APK & Symbols Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardened-release-v1.5.0-b15
+          path: |
+            15-week-15-secure-mobile-development/build/app/outputs/flutter-apk/app-release.apk
+            15-week-15-secure-mobile-development/build/app/outputs/symbols/
+          if-no-files-found: error
+          retention-days: 7
